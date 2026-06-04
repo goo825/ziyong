@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面试题库 - 2079 题</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#818cf8;--high:#f59e0b;--adv:#8b5cf6;--basic:#10b981;--sidebar-w:260px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sidebar-w);background:var(--card);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0;padding:16px}
+.sidebar h2{font-size:16px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.cat-item{margin-bottom:2px}
+.cat-parent{cursor:pointer;padding:8px 10px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;font-size:14px;transition:background .15s}
+.cat-parent:hover{background:var(--border)}.cat-parent.active{background:var(--accent);color:#000;font-weight:600}
+.cat-count{font-size:11px;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:10px}
+.cat-parent.active .cat-count{background:rgba(0,0,0,.2);color:#000}
+.sub-list{margin-left:12px;display:none}.sub-list.open{display:block}
+.sub-item{padding:6px 10px;border-radius:4px;cursor:pointer;font-size:13px;transition:background .15s;display:flex;justify-content:space-between}
+.sub-item:hover{background:var(--border)}.sub-item.active{background:var(--accent2);color:#fff;font-weight:500}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--card);flex-shrink:0}
+.toolbar input{flex:1;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;outline:none}
+.toolbar input:focus{border-color:var(--accent)}
+.toolbar button{padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:500;transition:all .15s;white-space:nowrap}
+.btn-accent{background:var(--accent);color:#000}.btn-accent:hover{opacity:.85}
+.btn-outline{background:transparent;border:1px solid var(--border)!important;color:var(--text)}.btn-outline:hover{background:var(--border)}
+.btn-sm{padding:6px 10px;font-size:11px}
+.stats-bar{padding:10px 20px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border);flex-shrink:0;display:flex;gap:16px}
+.q-list{flex:1;overflow-y:auto;padding:16px 20px}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:all .15s}
+.q-card:hover{border-color:var(--accent);transform:translateX(2px)}
+.q-card .q-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.q-card .q-num{font-size:12px;color:var(--muted);font-weight:600;min-width:28px}
+.q-card .q-title{font-size:15px;font-weight:500;line-height:1.5}
+.q-card .q-meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500}
+.badge-cat{background:var(--accent2);color:#fff}.badge-tag{background:var(--border);color:var(--muted)}
+.badge-high{background:var(--high);color:#000}.badge-adv{background:var(--adv);color:#fff}.badge-basic{background:var(--basic);color:#000}
+.detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;justify-content:center;align-items:flex-start;padding-top:40px}
+.detail-overlay.open{display:flex}
+.detail-panel{background:var(--card);border:1px solid var(--border);border-radius:14px;width:min(900px,95vw);max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.detail-header{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);gap:16px}
+.detail-header h3{font-size:18px;line-height:1.5;flex:1}
+.detail-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:4px 8px;border-radius:4px}
+.detail-close:hover{color:var(--text);background:var(--border)}
+.detail-body{flex:1;overflow-y:auto;padding:20px 24px;line-height:1.8;font-size:15px}
+.detail-body p{margin-bottom:12px}.detail-body ul,.detail-body ol{margin:8px 0 8px 20px}.detail-body li{margin-bottom:4px}
+.detail-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.detail-body td,.detail-body th{border:1px solid var(--border);padding:8px 12px;text-align:left}.detail-body th{background:var(--border)}
+.detail-body code{background:var(--bg);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--accent)}
+.detail-body pre{background:var(--bg);padding:14px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:13px;line-height:1.6}
+.detail-body pre code{background:none;padding:0;color:var(--text)}.detail-body strong{color:var(--accent)}.detail-body a{color:var(--accent)}
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-top:1px solid var(--border);flex-shrink:0}
+.pagination button{padding:8px 14px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:13px}
+.pagination button:hover:not(:disabled){background:var(--border)}.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.pagination .page-info{font-size:13px;color:var(--muted);min-width:100px;text-align:center}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;color:var(--muted)}
+.empty-state .icon{font-size:60px;margin-bottom:16px}.hljs{background:var(--bg)!important;border-radius:8px}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"><h2><span class="logo">📚</span> 面试题库</h2><div id="cat-tree"></div></aside>
+<main class="main">
+<div class="toolbar"><input type="text" id="searchInput" placeholder="🔍 搜索题目、答案关键词..." autocomplete="off"><button class="btn-accent" id="btnRandom">🎲 随机刷题</button><button class="btn-outline" id="btnReset">↺ 重置</button></div>
+<div class="stats-bar" id="statsBar"></div><div class="q-list" id="qList"></div><div class="pagination" id="pagination"></div>
+</main>
+<div class="detail-overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+<div class="detail-panel"><div class="detail-header"><h3 id="detailTitle"></h3><div style="display:flex;gap:8px;align-items:center;flex-shrink:0"><button class="btn-outline btn-sm" onclick="copyAnswer()" id="btnCopy">📋 复制答案</button><button class="detail-close" onclick="closeDetail()">✕</button></div></div><div class="detail-body" id="detailBody"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/go.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
+<script>let QA_DATA = null;
+(async function loadQA() {
+  try {
+    const resp = await fetch('/api/questions');
+    QA_DATA = await resp.json();
+  } catch(e) {
+    console.error('加载题库失败, 使用备用方式加载:', e);
+    try {
+      const resp2 = await fetch('/qa_data.json');
+      QA_DATA = await resp2.json();
+    } catch(e2) {
+      console.error('备用加载也失败:', e2);
+    }
+  }
+  if (typeof window.__startApp === 'function') window.__startApp();
+})();</script>
+
+<script>(function(){
+const PER_PAGE=20;let currentPage=1,currentFilter="all",currentSubFilter=null,currentSearch="",currentQuestions=[],isRandomMode=0;
+function init(){renderCategories();applyFilters();document.getElementById("searchInput").addEventListener("input",debounce(onSearch,300));document.getElementById("btnRandom").addEventListener("click",toggleRandom);document.getElementById("btnReset").addEventListener("click",resetAll);document.addEventListener("keydown",onKeyDown)}
+function renderCategories(){const t=document.getElementById("cat-tree"),e=QA_DATA.categories||[];let n='<div class="cat-item"><div class="cat-parent active" data-cat="all"><span>📋 全部题目</span><span class="cat-count">'+QA_DATA.meta.total+'</span></div></div>';for(const a of e){n+='<div class="cat-item"><div class="cat-parent" data-cat="'+esc(a.name)+'"><span>'+ci(a.name)+' '+a.name+'</span><span class="cat-count">'+a.count+'</span></div>';if(a.children&&a.children.length){n+='<div class="sub-list" data-parent="'+esc(a.name)+'">';for(const c of a.children)n+='<div class="sub-item" data-cat="'+esc(a.name)+'" data-sub="'+esc(c.name)+'"><span>'+c.name+'</span><span class="cat-count">'+c.count+'</span></div>';n+='</div>'}n+='</div>'}t.innerHTML=n;t.querySelectorAll(".cat-parent").forEach(e=>{e.addEventListener("click",()=>{const a=e.dataset.cat,s=t.querySelector('.sub-list[data-parent="'+esc(a)+'"]');s&&s.classList.toggle("open");currentFilter=a;currentSubFilter=null;currentPage=1;isRandomMode=0;updateActiveStates();applyFilters()})});t.querySelectorAll(".sub-item").forEach(e=>{e.addEventListener("click",()=>{currentFilter=e.dataset.cat;currentSubFilter=e.dataset.sub;currentPage=1;isRandomMode=0;updateActiveStates();applyFilters()})})}
+function updateActiveStates(){document.querySelectorAll(".cat-parent,.sub-item").forEach(e=>{e.classList.remove("active");e.dataset.sub&&e.dataset.sub===currentSubFilter&&e.dataset.cat===currentFilter?e.classList.add("active"):e.dataset.cat===currentFilter&&!e.dataset.sub&&!currentSubFilter&&e.classList.add("active")})}
+function ci(n){const o={"C++":"⚡","计算机网络":"🌐","数据库":"🗄️","算法":"🧮","操作系统":"💻","智力&情景题":"🧩","技术面与HR面":"💬",Java:"☕",Python:"🐍",Golang:"🔵",Linux:"🐧",Docker:"🐳",Kubernetes:"☸️","Shell脚本":"🐚",Git:"📦","CI/CD":"🔄",Ansible:"⚙️",Terraform:"🏗️",DevOps:"🚀","可观测性":"📊","安全":"🔐",SRE:"🛡️"};return o[n]||"📄"}
+function applyFilters(){let q=QA_DATA.questions;currentFilter&&currentFilter!=="all"&&(q=currentSubFilter?q.filter(e=>e.tags&&e.tags[0]===currentFilter&&e.tags[1]===currentSubFilter):q.filter(e=>e.tags&&e.tags[0]===currentFilter));if(currentSearch){const k=currentSearch.trim().toLowerCase().split(/\s+/);q=q.filter(e=>{const h=(e.title+" "+e.answer+" "+(e.tags||[]).join(" ")).toLowerCase();return k.every(w=>h.includes(w))})}currentQuestions=q;isRandomMode&&currentQuestions.length&&(currentQuestions=shuffle([...currentQuestions]));currentPage=Math.min(currentPage,Math.max(1,Math.ceil(currentQuestions.length/PER_PAGE)));renderList();renderPagination();updateStats()}
+function onSearch(){currentSearch=document.getElementById("searchInput").value;currentPage=1;applyFilters()}
+function toggleRandom(){isRandomMode=!isRandomMode;const b=document.getElementById("btnRandom");b.textContent=isRandomMode?"🎲 随机模式中":"🎲 随机刷题";b.style.background=isRandomMode?"var(--accent2)":"";b.style.color=isRandomMode?"#fff":"";currentPage=1;applyFilters()}
+function resetAll(){currentFilter="all";currentSubFilter=null;currentSearch="";isRandomMode=0;currentPage=1;document.getElementById("searchInput").value="";document.getElementById("btnRandom").textContent="🎲 随机刷题";document.getElementById("btnRandom").style.background="";document.getElementById("btnRandom").style.color="";updateActiveStates();applyFilters()}
+function renderList(){const c=document.getElementById("qList"),s=(currentPage-1)*PER_PAGE,p=currentQuestions.slice(s,s+PER_PAGE);if(!p.length){c.innerHTML='<div class="empty-state"><div class="icon">🔍</div><p>没有找到匹配的题目</p></div>';return}let h="";for(let i=0;i<p.length;i++){const q=p[i];h+='<div class="q-card" onclick="openDetail(\''+q.id+'\')"><div class="q-header"><span class="q-num">#'+(s+i+1)+'</span><span class="q-title">'+esc(q.title)+'</span></div><div class="q-meta"><span class="badge badge-cat">'+esc(q.category)+'</span>';q.tags&&q.tags.length>1&&(h+='<span class="badge badge-tag">'+esc(q.tags[1])+'</span>');q.difficulty==="高频"&&(h+='<span class="badge badge-high">🔥 高频</span>');q.difficulty==="进阶"&&(h+='<span class="badge badge-adv">📈 进阶</span>');q.difficulty==="基础"&&(h+='<span class="badge badge-basic">🌱 基础</span>');q.section&&(h+='<span class="badge badge-tag">'+esc(q.section)+'</span>');h+='</div></div>'}c.innerHTML=h;c.scrollTop=0}
+function renderPagination(){const t=Math.ceil(currentQuestions.length/PER_PAGE);if(t<=1){document.getElementById("pagination").innerHTML="";return}document.getElementById("pagination").innerHTML='<button onclick="goPage('+(currentPage-1)+')" '+(currentPage===1?"disabled":"")+'>← 上一页</button><span class="page-info">'+currentPage+" / "+t+" 页 ("+currentQuestions.length+" 题)</span><button onclick=\'goPage("+(currentPage+1)+")\' "+(currentPage===t?"disabled":"")+'>下一页 →</button>'}
+function goPage(n){const t=Math.ceil(currentQuestions.length/PER_PAGE);if(n<1||n>t)return;currentPage=n;renderList();renderPagination();document.getElementById("qList").scrollTop=0}
+function updateStats(){let t="共 <strong>"+currentQuestions.length+"</strong> / "+QA_DATA.meta.total+" 题";currentFilter&&currentFilter!=="all"&&(t+=" · 分类: "+(currentSubFilter||currentFilter));currentSearch&&(t+=" · 搜索: \""+currentSearch+"\"");isRandomMode&&(t+=" · 🎲 随机模式");document.getElementById("statsBar").innerHTML=t}
+let _dq=null;
+function openDetail(e){const q=QA_DATA.questions.find(t=>t.id===e);if(!q)return;_dq=q;document.getElementById("detailTitle").textContent=q.title;let r=q.answer;const b=[];r=r.replace(/```(\w*)\n?([\s\S]*?)```/g,(_,l,c)=>{b.push({lang:l||"plaintext",code:c.trim()});return"%%CB"+(b.length-1)+"%%"});r=r.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");r=r.replace(/%%CB(\d+)%%/g,(_,i)=>{const cb=b[parseInt(i)];return'<pre><code class="language-'+cb.lang+'">'+cb.code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</code></pre>'});r=r.replace(/`([^`]+)`/g,"<code>$1</code>");r=r.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");r=r.replace(/\n\n/g,"</p><p>").replace(/\n/g,"<br>");r="<p>"+r+"</p>";document.getElementById("detailBody").innerHTML=r;document.getElementById("detailOverlay").classList.add("open");setTimeout(()=>{document.querySelectorAll("#detailBody pre code").forEach(n=>{hljs.highlightElement(n)})},50);document.body.style.overflow="hidden"}
+function closeDetail(){document.getElementById("detailOverlay").classList.remove("open");document.body.style.overflow=""}
+function copyAnswer(){if(!_dq)return;const t=document.getElementById("detailBody").textContent||document.getElementById("detailBody").innerText;navigator.clipboard.writeText(t).then(()=>{const b=document.getElementById("btnCopy");b.textContent="✅ 已复制!";setTimeout(()=>{b.textContent="📋 复制答案"},1500)}).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);document.getElementById("btnCopy").textContent="✅ 已复制!";setTimeout(()=>{document.getElementById("btnCopy").textContent="📋 复制答案"},1500)})}
+function onKeyDown(e){if(document.getElementById("detailOverlay").classList.contains("open")){if(e.key==="Escape"){closeDetail();return}return}if(e.key==="/"&&document.activeElement!==document.getElementById("searchInput")){e.preventDefault();document.getElementById("searchInput").focus()}if(e.key==="ArrowLeft")goPage(currentPage-1);if(e.key==="ArrowRight")goPage(currentPage+1);if(e.key==="r"&&!e.ctrlKey&&!e.metaKey)toggleRandom()}
+function esc(s){if(!s)return"";return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function debounce(fn,ms){let t;return(...args)=>{clearTimeout(t);t=setTimeout(()=>fn(...args),ms)}}
+window.goPage=goPage;window.openDetail=openDetail;window.closeDetail=closeDetail;window.copyAnswer=copyAnswer;window.__startApp = init;
+})();</script>
+</body>
+</html>

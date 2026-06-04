@@ -1,0 +1,5 @@
+﻿# 面试工具 - AI 面试题库
+Dockerfile
+*.pyc
+__pycache__/
+.env
