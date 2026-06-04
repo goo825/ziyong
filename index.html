@@ -1,123 +1,695 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>面试题库 - 2079 题</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-<style>
-:root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#818cf8;--high:#f59e0b;--adv:#8b5cf6;--basic:#10b981;--sidebar-w:260px}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
-.sidebar{width:var(--sidebar-w);background:var(--card);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0;padding:16px}
-.sidebar h2{font-size:16px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.cat-item{margin-bottom:2px}
-.cat-parent{cursor:pointer;padding:8px 10px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;font-size:14px;transition:background .15s}
-.cat-parent:hover{background:var(--border)}.cat-parent.active{background:var(--accent);color:#000;font-weight:600}
-.cat-count{font-size:11px;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:10px}
-.cat-parent.active .cat-count{background:rgba(0,0,0,.2);color:#000}
-.sub-list{margin-left:12px;display:none}.sub-list.open{display:block}
-.sub-item{padding:6px 10px;border-radius:4px;cursor:pointer;font-size:13px;transition:background .15s;display:flex;justify-content:space-between}
-.sub-item:hover{background:var(--border)}.sub-item.active{background:var(--accent2);color:#fff;font-weight:500}
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.toolbar{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--card);flex-shrink:0}
-.toolbar input{flex:1;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;outline:none}
-.toolbar input:focus{border-color:var(--accent)}
-.toolbar button{padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:500;transition:all .15s;white-space:nowrap}
-.btn-accent{background:var(--accent);color:#000}.btn-accent:hover{opacity:.85}
-.btn-outline{background:transparent;border:1px solid var(--border)!important;color:var(--text)}.btn-outline:hover{background:var(--border)}
-.btn-sm{padding:6px 10px;font-size:11px}
-.stats-bar{padding:10px 20px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border);flex-shrink:0;display:flex;gap:16px}
-.q-list{flex:1;overflow-y:auto;padding:16px 20px}
-.q-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:all .15s}
-.q-card:hover{border-color:var(--accent);transform:translateX(2px)}
-.q-card .q-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
-.q-card .q-num{font-size:12px;color:var(--muted);font-weight:600;min-width:28px}
-.q-card .q-title{font-size:15px;font-weight:500;line-height:1.5}
-.q-card .q-meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.badge{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500}
-.badge-cat{background:var(--accent2);color:#fff}.badge-tag{background:var(--border);color:var(--muted)}
-.badge-high{background:var(--high);color:#000}.badge-adv{background:var(--adv);color:#fff}.badge-basic{background:var(--basic);color:#000}
-.detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;justify-content:center;align-items:flex-start;padding-top:40px}
-.detail-overlay.open{display:flex}
-.detail-panel{background:var(--card);border:1px solid var(--border);border-radius:14px;width:min(900px,95vw);max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
-.detail-header{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);gap:16px}
-.detail-header h3{font-size:18px;line-height:1.5;flex:1}
-.detail-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:4px 8px;border-radius:4px}
-.detail-close:hover{color:var(--text);background:var(--border)}
-.detail-body{flex:1;overflow-y:auto;padding:20px 24px;line-height:1.8;font-size:15px}
-.detail-body p{margin-bottom:12px}.detail-body ul,.detail-body ol{margin:8px 0 8px 20px}.detail-body li{margin-bottom:4px}
-.detail-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
-.detail-body td,.detail-body th{border:1px solid var(--border);padding:8px 12px;text-align:left}.detail-body th{background:var(--border)}
-.detail-body code{background:var(--bg);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--accent)}
-.detail-body pre{background:var(--bg);padding:14px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:13px;line-height:1.6}
-.detail-body pre code{background:none;padding:0;color:var(--text)}.detail-body strong{color:var(--accent)}.detail-body a{color:var(--accent)}
-.pagination{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-top:1px solid var(--border);flex-shrink:0}
-.pagination button{padding:8px 14px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:13px}
-.pagination button:hover:not(:disabled){background:var(--border)}.pagination button:disabled{opacity:.4;cursor:not-allowed}
-.pagination .page-info{font-size:13px;color:var(--muted);min-width:100px;text-align:center}
-.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;color:var(--muted)}
-.empty-state .icon{font-size:60px;margin-bottom:16px}.hljs{background:var(--bg)!important;border-radius:8px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 模拟面试</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --panel: #fffdf9;
+      --panel-strong: #f6e7d7;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #ddc9b2;
+      --accent: #d97706;
+      --accent-deep: #8a4b08;
+      --teal: #0f766e;
+      --danger: #b91c1c;
+      --shadow: 0 20px 45px rgba(120, 83, 44, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(217, 119, 6, 0.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 24%),
+        linear-gradient(180deg, #fbf6ef 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+
+    .shell { max-width: 1280px; margin: 0 auto; padding: 28px 20px 48px; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 253, 249, 0.94), rgba(246, 231, 215, 0.96));
+      border: 1px solid rgba(138, 75, 8, 0.12);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px; height: 280px;
+      right: -120px; top: -120px;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.18), transparent 70%);
+    }
+
+    .hero-top {
+      display: flex; justify-content: space-between; gap: 16px;
+      align-items: flex-start; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(217, 119, 6, 0.1); color: var(--accent-deep);
+      font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+    }
+
+    h1 { margin: 16px 0 10px; font-size: clamp(32px, 4vw, 54px); line-height: 1.05; max-width: 720px; }
+    .hero p { margin: 0; max-width: 760px; color: #4b5563; font-size: 16px; line-height: 1.8; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; position: relative; z-index: 1; }
+    .stat-card { background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(138, 75, 8, 0.12); border-radius: 18px; padding: 18px; backdrop-filter: blur(8px); }
+    .stat-label { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .stat-value { font-size: 28px; font-weight: 800; }
+
+    .main-grid { display: grid; grid-template-columns: 320px 1fr; gap: 22px; margin-top: 24px; align-items: start; }
+    .panel { background: rgba(255, 253, 249, 0.92); border: 1px solid rgba(138, 75, 8, 0.12); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .sidebar { padding: 22px; position: sticky; top: 20px; }
+
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .section-title h2, .section-title h3 { margin: 0; font-size: 18px; }
+    .section-title span { color: var(--muted); font-size: 12px; }
+
+    .mode-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: rgba(221, 201, 178, 0.35); border-radius: 18px; padding: 6px; gap: 6px; margin-bottom: 18px; }
+    .mode-btn, button { border: none; cursor: pointer; font: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; }
+    .mode-btn { border-radius: 14px; padding: 12px 14px; color: var(--accent-deep); background: transparent; font-weight: 700; }
+    .mode-btn.active { background: linear-gradient(135deg, var(--accent), #f59e0b); color: white; box-shadow: 0 12px 22px rgba(217, 119, 6, 0.24); }
+
+    .control-group { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--muted); font-weight: 700; }
+    select, input, textarea { width: 100%; border-radius: 16px; border: 1px solid var(--line); background: #fff; padding: 12px 14px; font: inherit; color: var(--ink); outline: none; }
+    textarea { min-height: 160px; resize: vertical; line-height: 1.7; }
+    select:focus, input:focus, textarea:focus { border-color: rgba(217, 119, 6, 0.55); box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.14); }
+    .helper { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 6px; }
+
+    .primary, .secondary, .ghost, .danger { width: 100%; border-radius: 16px; padding: 13px 16px; font-weight: 800; margin-top: 10px; }
+    .primary { color: white; background: linear-gradient(135deg, var(--accent), #f59e0b); box-shadow: 0 12px 22px rgba(217, 119, 6, 0.24); }
+    .secondary { background: linear-gradient(135deg, var(--teal), #14b8a6); color: white; box-shadow: 0 12px 22px rgba(15, 118, 110, 0.22); }
+    .ghost { background: rgba(221, 201, 178, 0.3); color: var(--accent-deep); }
+    .danger { background: rgba(185, 28, 28, 0.12); color: var(--danger); }
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .content { padding: 22px; min-width: 0; }
+    .content-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .content-header h2 { margin: 0; font-size: 24px; }
+    .content-header p { margin: 8px 0 0; color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: rgba(15, 118, 110, 0.1); color: var(--teal); font-weight: 700; font-size: 13px; }
+
+    .question-grid { display: grid; gap: 14px; }
+    .question-grid, .question-grid * { min-width: 0; }
+    .question-card, .interview-card, .report-card, .empty-state {
+      border-radius: 22px; border: 1px solid rgba(138, 75, 8, 0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(251,246,239,0.92));
+      padding: 20px;
+    }
+    .question-card:hover { border-color: rgba(217, 119, 6, 0.4); transform: translateY(-2px); }
+
+    .question-meta, .meta-row, .tag-row, .report-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .badge { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; background: rgba(221, 201, 178, 0.36); color: #6b4f31; font-size: 12px; font-weight: 700; }
+
+    .answer { margin-top: 16px; padding: 16px; border-radius: 16px; background: rgba(244, 239, 230, 0.8); border: 1px dashed rgba(138, 75, 8, 0.18); line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+    .answer pre { margin: 0; }
+    .answer code { font-family: "Consolas", "Monaco", "Courier New", monospace; font-size: 13px; }
+
+    /* Prism.js overrides for warm theme */
+    .answer pre[class*="language-"] {
+      background: #1e1e2e;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0 0;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .answer code[class*="language-"] {
+      background: none;
+      padding: 0;
+      font-size: 13px;
+    }
+    .answer :not(pre) > code {
+      background: rgba(217, 119, 6, 0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--accent-deep);
+    }
+
+    .split { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 18px; }
+    .interview-card h3, .report-card h3 { margin-top: 0; margin-bottom: 10px; font-size: 20px; }
+    .interview-card ol { margin: 0; padding-left: 20px; color: #4b5563; line-height: 1.8; }
+    .question-text { margin: 14px 0 0; font-size: 24px; line-height: 1.45; }
+    .status { margin-top: 16px; min-height: 24px; color: var(--muted); font-size: 14px; }
+
+    .report-score { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .report-score strong { font-size: 56px; line-height: 1; color: var(--accent-deep); }
+
+    .list-block { margin-top: 18px; }
+    .list-block h4 { margin: 0 0 10px; font-size: 16px; }
+    .list-block ul { margin: 0; padding-left: 18px; line-height: 1.9; color: #4b5563; }
+
+    .per-question { margin-top: 16px; display: grid; gap: 12px; }
+    .per-question-item { padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.8); border: 1px solid rgba(138, 75, 8, 0.1); }
+
+    .error { margin-top: 12px; border-radius: 16px; background: rgba(185, 28, 28, 0.12); color: var(--danger); padding: 12px 14px; display: none; white-space: pre-wrap; line-height: 1.6; }
+    .empty-state { text-align: center; padding: 44px 20px; color: var(--muted); }
+    .empty-state strong { display: block; font-size: 20px; color: var(--ink); margin-bottom: 8px; }
+    .footer-note { margin-top: 20px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    @media (max-width: 980px) {
+      .stats-grid, .main-grid, .split { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
 </head>
 <body>
-<aside class="sidebar" id="sidebar"><h2><span class="logo">📚</span> 面试题库</h2><div id="cat-tree"></div></aside>
-<main class="main">
-<div class="toolbar"><input type="text" id="searchInput" placeholder="🔍 搜索题目、答案关键词..." autocomplete="off"><button class="btn-accent" id="btnRandom">🎲 随机刷题</button><button class="btn-outline" id="btnReset">↺ 重置</button></div>
-<div class="stats-bar" id="statsBar"></div><div class="q-list" id="qList"></div><div class="pagination" id="pagination"></div>
-</main>
-<div class="detail-overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
-<div class="detail-panel"><div class="detail-header"><h3 id="detailTitle"></h3><div style="display:flex;gap:8px;align-items:center;flex-shrink:0"><button class="btn-outline btn-sm" onclick="copyAnswer()" id="btnCopy">📋 复制答案</button><button class="detail-close" onclick="closeDetail()">✕</button></div></div><div class="detail-body" id="detailBody"></div></div>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/go.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
-<script>let QA_DATA = null;
-(async function loadQA() {
-  try {
-    const resp = await fetch('/api/questions');
-    QA_DATA = await resp.json();
-  } catch(e) {
-    console.error('加载题库失败, 使用备用方式加载:', e);
-    try {
-      const resp2 = await fetch('/qa_data.json');
-      QA_DATA = await resp2.json();
-    } catch(e2) {
-      console.error('备用加载也失败:', e2);
-    }
-  }
-  if (typeof window.__startApp === 'function') window.__startApp();
-})();</script>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">AI Interview Studio — 练习 + 模拟面试</div>
+          <h1>超 2079 道面试题，覆盖后端 / DevOps / C++ / 测试等方向，支持 AI 模拟面试评分</h1>
+          <p>支持按岗位、分类、难度筛选题目进行练习，也可以开启模拟面试模式，由 DeepSeek AI 对你的回答进行专业评分和反馈</p>
+        </div>
+        <div class="pill" id="apiStatus">正在检测...</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">面试题目</div><div class="stat-value" id="totalQuestions">--</div></div>
+        <div class="stat-card"><div class="stat-label">题目分类</div><div class="stat-value" id="totalCategories">--</div></div>
+        <div class="stat-card"><div class="stat-label">面试方向</div><div class="stat-value" id="totalRoles">--</div></div>
+        <div class="stat-card"><div class="stat-label">AI 模型</div><div class="stat-value" id="modelName">DeepSeek</div></div>
+      </div>
+    </section>
 
-<script>(function(){
-const PER_PAGE=20;let currentPage=1,currentFilter="all",currentSubFilter=null,currentSearch="",currentQuestions=[],isRandomMode=0;
-function init(){renderCategories();applyFilters();document.getElementById("searchInput").addEventListener("input",debounce(onSearch,300));document.getElementById("btnRandom").addEventListener("click",toggleRandom);document.getElementById("btnReset").addEventListener("click",resetAll);document.addEventListener("keydown",onKeyDown)}
-function renderCategories(){const t=document.getElementById("cat-tree"),e=QA_DATA.categories||[];let n='<div class="cat-item"><div class="cat-parent active" data-cat="all"><span>📋 全部题目</span><span class="cat-count">'+QA_DATA.meta.total+'</span></div></div>';for(const a of e){n+='<div class="cat-item"><div class="cat-parent" data-cat="'+esc(a.name)+'"><span>'+ci(a.name)+' '+a.name+'</span><span class="cat-count">'+a.count+'</span></div>';if(a.children&&a.children.length){n+='<div class="sub-list" data-parent="'+esc(a.name)+'">';for(const c of a.children)n+='<div class="sub-item" data-cat="'+esc(a.name)+'" data-sub="'+esc(c.name)+'"><span>'+c.name+'</span><span class="cat-count">'+c.count+'</span></div>';n+='</div>'}n+='</div>'}t.innerHTML=n;t.querySelectorAll(".cat-parent").forEach(e=>{e.addEventListener("click",()=>{const a=e.dataset.cat,s=t.querySelector('.sub-list[data-parent="'+esc(a)+'"]');s&&s.classList.toggle("open");currentFilter=a;currentSubFilter=null;currentPage=1;isRandomMode=0;updateActiveStates();applyFilters()})});t.querySelectorAll(".sub-item").forEach(e=>{e.addEventListener("click",()=>{currentFilter=e.dataset.cat;currentSubFilter=e.dataset.sub;currentPage=1;isRandomMode=0;updateActiveStates();applyFilters()})})}
-function updateActiveStates(){document.querySelectorAll(".cat-parent,.sub-item").forEach(e=>{e.classList.remove("active");e.dataset.sub&&e.dataset.sub===currentSubFilter&&e.dataset.cat===currentFilter?e.classList.add("active"):e.dataset.cat===currentFilter&&!e.dataset.sub&&!currentSubFilter&&e.classList.add("active")})}
-function ci(n){const o={"C++":"⚡","计算机网络":"🌐","数据库":"🗄️","算法":"🧮","操作系统":"💻","智力&情景题":"🧩","技术面与HR面":"💬",Java:"☕",Python:"🐍",Golang:"🔵",Linux:"🐧",Docker:"🐳",Kubernetes:"☸️","Shell脚本":"🐚",Git:"📦","CI/CD":"🔄",Ansible:"⚙️",Terraform:"🏗️",DevOps:"🚀","可观测性":"📊","安全":"🔐",SRE:"🛡️"};return o[n]||"📄"}
-function applyFilters(){let q=QA_DATA.questions;currentFilter&&currentFilter!=="all"&&(q=currentSubFilter?q.filter(e=>e.tags&&e.tags[0]===currentFilter&&e.tags[1]===currentSubFilter):q.filter(e=>e.tags&&e.tags[0]===currentFilter));if(currentSearch){const k=currentSearch.trim().toLowerCase().split(/\s+/);q=q.filter(e=>{const h=(e.title+" "+e.answer+" "+(e.tags||[]).join(" ")).toLowerCase();return k.every(w=>h.includes(w))})}currentQuestions=q;isRandomMode&&currentQuestions.length&&(currentQuestions=shuffle([...currentQuestions]));currentPage=Math.min(currentPage,Math.max(1,Math.ceil(currentQuestions.length/PER_PAGE)));renderList();renderPagination();updateStats()}
-function onSearch(){currentSearch=document.getElementById("searchInput").value;currentPage=1;applyFilters()}
-function toggleRandom(){isRandomMode=!isRandomMode;const b=document.getElementById("btnRandom");b.textContent=isRandomMode?"🎲 随机模式中":"🎲 随机刷题";b.style.background=isRandomMode?"var(--accent2)":"";b.style.color=isRandomMode?"#fff":"";currentPage=1;applyFilters()}
-function resetAll(){currentFilter="all";currentSubFilter=null;currentSearch="";isRandomMode=0;currentPage=1;document.getElementById("searchInput").value="";document.getElementById("btnRandom").textContent="🎲 随机刷题";document.getElementById("btnRandom").style.background="";document.getElementById("btnRandom").style.color="";updateActiveStates();applyFilters()}
-function renderList(){const c=document.getElementById("qList"),s=(currentPage-1)*PER_PAGE,p=currentQuestions.slice(s,s+PER_PAGE);if(!p.length){c.innerHTML='<div class="empty-state"><div class="icon">🔍</div><p>没有找到匹配的题目</p></div>';return}let h="";for(let i=0;i<p.length;i++){const q=p[i];h+='<div class="q-card" onclick="openDetail(\''+q.id+'\')"><div class="q-header"><span class="q-num">#'+(s+i+1)+'</span><span class="q-title">'+esc(q.title)+'</span></div><div class="q-meta"><span class="badge badge-cat">'+esc(q.category)+'</span>';q.tags&&q.tags.length>1&&(h+='<span class="badge badge-tag">'+esc(q.tags[1])+'</span>');q.difficulty==="高频"&&(h+='<span class="badge badge-high">🔥 高频</span>');q.difficulty==="进阶"&&(h+='<span class="badge badge-adv">📈 进阶</span>');q.difficulty==="基础"&&(h+='<span class="badge badge-basic">🌱 基础</span>');q.section&&(h+='<span class="badge badge-tag">'+esc(q.section)+'</span>');h+='</div></div>'}c.innerHTML=h;c.scrollTop=0}
-function renderPagination(){const t=Math.ceil(currentQuestions.length/PER_PAGE);if(t<=1){document.getElementById("pagination").innerHTML="";return}document.getElementById("pagination").innerHTML='<button onclick="goPage('+(currentPage-1)+')" '+(currentPage===1?"disabled":"")+'>← 上一页</button><span class="page-info">'+currentPage+" / "+t+" 页 ("+currentQuestions.length+" 题)</span><button onclick=\'goPage("+(currentPage+1)+")\' "+(currentPage===t?"disabled":"")+'>下一页 →</button>'}
-function goPage(n){const t=Math.ceil(currentQuestions.length/PER_PAGE);if(n<1||n>t)return;currentPage=n;renderList();renderPagination();document.getElementById("qList").scrollTop=0}
-function updateStats(){let t="共 <strong>"+currentQuestions.length+"</strong> / "+QA_DATA.meta.total+" 题";currentFilter&&currentFilter!=="all"&&(t+=" · 分类: "+(currentSubFilter||currentFilter));currentSearch&&(t+=" · 搜索: \""+currentSearch+"\"");isRandomMode&&(t+=" · 🎲 随机模式");document.getElementById("statsBar").innerHTML=t}
-let _dq=null;
-function openDetail(e){const q=QA_DATA.questions.find(t=>t.id===e);if(!q)return;_dq=q;document.getElementById("detailTitle").textContent=q.title;let r=q.answer;const b=[];r=r.replace(/```(\w*)\n?([\s\S]*?)```/g,(_,l,c)=>{b.push({lang:l||"plaintext",code:c.trim()});return"%%CB"+(b.length-1)+"%%"});r=r.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");r=r.replace(/%%CB(\d+)%%/g,(_,i)=>{const cb=b[parseInt(i)];return'<pre><code class="language-'+cb.lang+'">'+cb.code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</code></pre>'});r=r.replace(/`([^`]+)`/g,"<code>$1</code>");r=r.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");r=r.replace(/\n\n/g,"</p><p>").replace(/\n/g,"<br>");r="<p>"+r+"</p>";document.getElementById("detailBody").innerHTML=r;document.getElementById("detailOverlay").classList.add("open");setTimeout(()=>{document.querySelectorAll("#detailBody pre code").forEach(n=>{hljs.highlightElement(n)})},50);document.body.style.overflow="hidden"}
-function closeDetail(){document.getElementById("detailOverlay").classList.remove("open");document.body.style.overflow=""}
-function copyAnswer(){if(!_dq)return;const t=document.getElementById("detailBody").textContent||document.getElementById("detailBody").innerText;navigator.clipboard.writeText(t).then(()=>{const b=document.getElementById("btnCopy");b.textContent="✅ 已复制!";setTimeout(()=>{b.textContent="📋 复制答案"},1500)}).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);document.getElementById("btnCopy").textContent="✅ 已复制!";setTimeout(()=>{document.getElementById("btnCopy").textContent="📋 复制答案"},1500)})}
-function onKeyDown(e){if(document.getElementById("detailOverlay").classList.contains("open")){if(e.key==="Escape"){closeDetail();return}return}if(e.key==="/"&&document.activeElement!==document.getElementById("searchInput")){e.preventDefault();document.getElementById("searchInput").focus()}if(e.key==="ArrowLeft")goPage(currentPage-1);if(e.key==="ArrowRight")goPage(currentPage+1);if(e.key==="r"&&!e.ctrlKey&&!e.metaKey)toggleRandom()}
-function esc(s){if(!s)return"";return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function debounce(fn,ms){let t;return(...args)=>{clearTimeout(t);t=setTimeout(()=>fn(...args),ms)}}
-window.goPage=goPage;window.openDetail=openDetail;window.closeDetail=closeDetail;window.copyAnswer=copyAnswer;window.__startApp = init;
-})();</script>
+    <section class="main-grid">
+      <aside class="panel sidebar">
+        <div class="section-title">
+          <h2>控制面板</h2>
+          <span>自由配置</span>
+        </div>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modePractice">刷题练习</button>
+          <button class="mode-btn" id="modeInterview">模拟面试</button>
+        </div>
+
+        <div class="control-group">
+          <label for="roleSelect">面试方向</label>
+          <select id="roleSelect"></select>
+          <div class="helper" id="roleHint">选择方向后将显示对应分类</div>
+        </div>
+
+        <div class="control-group">
+          <label for="categorySelect">题目分类</label>
+          <select id="categorySelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="difficultySelect">难度</label>
+          <select id="difficultySelect"></select>
+        </div>
+
+        <div class="control-group" id="practiceCountWrap">
+          <label for="practiceCount">题目数量</label>
+          <select id="practiceCount">
+            <option value="5">5 题</option>
+            <option value="10" selected>10 题</option>
+            <option value="20">20 题</option>
+            <option value="30">30 题</option>
+          </select>
+        </div>
+
+        <div class="control-group" id="interviewCountWrap" style="display:none;">
+          <label for="interviewCount">面试题数</label>
+          <select id="interviewCount">
+            <option value="3">3 题</option>
+            <option value="5" selected>5 题</option>
+            <option value="8">8 题</option>
+          </select>
+        </div>
+
+        <div class="control-group" id="keywordWrap">
+          <label for="keywordInput">关键词</label>
+          <input id="keywordInput" placeholder="如TCP、进程、容器等">
+        </div>
+
+        <button class="primary" id="loadPracticeBtn">加载练习题目</button>
+        <button class="secondary" id="startInterviewBtn" style="display:none;">开始模拟面试</button>
+        <button class="ghost" id="randomPracticeBtn">随机抽取一组题目</button>
+        <button class="danger" id="resetInterviewBtn" style="display:none;">重置面试进度</button>
+
+        <div class="footer-note">模拟面试功能需要在环境变量中配置 DEEPSEEK_API_KEY，答题后将调用 DeepSeek 进行 AI 评分</div>
+      </aside>
+
+      <main class="panel content">
+        <div class="content-header">
+          <div>
+            <h2 id="contentTitle">刷题练习</h2>
+            <p id="contentDesc">选择左侧的筛选条件，点击加载按钮开始练习</p>
+          </div>
+          <div class="pill" id="contentPill">加载中...</div>
+        </div>
+
+        <div class="error" id="errorBox"></div>
+        <div id="contentArea">
+          <div class="empty-state">
+            <strong>开始练习吧</strong>
+            请在左侧选择面试方向和题目数量，点击按钮开始刷题
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-docker.min.js"></script>
+  <script>
+    const I18N = {
+      roleHintTpl: "该方向包含：",
+      noAnswer: "暂无答案",
+      noMatch: "没有匹配的题目，请调整筛选条件",
+      qNone: "暂无题目",
+      qNum: "第",
+      saveEmptyErr: "请输入回答内容后再保存",
+      loadingPractice: "正在加载练习题...",
+      interviewStarting: "正在准备面试题...",
+      aiLoading: "DeepSeek 正在评分...",
+      aiLoadingDesc: "请耐心等待，DeepSeek 正在分析你的回答并生成评分报告",
+      interviewHint: "请认真作答，答完所有题后将由 DeepSeek AI 进行评分",
+      answerPlaceholder: "请在此输入你的回答...",
+      btnSave: "保存当前答案",
+      btnNext: "下一题",
+      btnSubmit: "提交所有答案，开始 AI 评分",
+      answered: "已答",
+      of: "/",
+      instrTitle: "面试须知",
+      instr1: "请认真思考每道题后再作答，不要查看参考答案",
+      instr2: "你的回答将被发送给 DeepSeek AI 进行评分",
+      instr3: "尽量用专业术语和具体例子来回答",
+      reportSuffix: "面试报告",
+      scoreSuffix: "/ 100 分",
+      summaryLabel: "总结",
+      strengthsTitle: "优势",
+      weaknessesTitle: "待改进",
+      noStrengths: "暂无",
+      perQTitle: "逐题评分",
+      scorePrefix: "得分",
+      feedbackLabel: "点评：",
+      followupLabel: "追问：",
+      emptyTitle: "开始练习吧",
+      emptyDesc: "请在左侧选择面试方向和题目数量，点击按钮开始刷题",
+      interviewEmptyTitle: "等待开始面试",
+      interviewEmptyDesc: "请在左侧选择面试方向和题数，点击开始模拟面试",
+      resetTitle: "已重置",
+      resetDesc: "请重新选择条件开始新一轮模拟面试",
+      apiOk: "服务正常",
+      apiErr: "服务异常",
+      pillPractice: "刷题模式",
+      pillInterview: "面试模式",
+      catAll: "全部分类",
+      diffAll: "全部难度",
+    };
+
+    const state = {
+      mode: "practice",
+      stats: null,
+      roles: [],
+      practiceQuestions: [],
+      interviewQuestions: [],
+      transcript: [],
+      currentInterviewIndex: 0,
+    };
+
+    const el = {
+      apiStatus: document.getElementById("apiStatus"),
+      totalQuestions: document.getElementById("totalQuestions"),
+      totalCategories: document.getElementById("totalCategories"),
+      totalRoles: document.getElementById("totalRoles"),
+      modelName: document.getElementById("modelName"),
+      roleSelect: document.getElementById("roleSelect"),
+      roleHint: document.getElementById("roleHint"),
+      categorySelect: document.getElementById("categorySelect"),
+      difficultySelect: document.getElementById("difficultySelect"),
+      practiceCount: document.getElementById("practiceCount"),
+      interviewCount: document.getElementById("interviewCount"),
+      practiceCountWrap: document.getElementById("practiceCountWrap"),
+      interviewCountWrap: document.getElementById("interviewCountWrap"),
+      keywordWrap: document.getElementById("keywordWrap"),
+      keywordInput: document.getElementById("keywordInput"),
+      loadPracticeBtn: document.getElementById("loadPracticeBtn"),
+      startInterviewBtn: document.getElementById("startInterviewBtn"),
+      randomPracticeBtn: document.getElementById("randomPracticeBtn"),
+      resetInterviewBtn: document.getElementById("resetInterviewBtn"),
+      modePractice: document.getElementById("modePractice"),
+      modeInterview: document.getElementById("modeInterview"),
+      contentTitle: document.getElementById("contentTitle"),
+      contentDesc: document.getElementById("contentDesc"),
+      contentPill: document.getElementById("contentPill"),
+      contentArea: document.getElementById("contentArea"),
+      errorBox: document.getElementById("errorBox"),
+    };
+
+    // Escape HTML and render code blocks with Prism.js
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderAnswer(text) {
+      if (!text) return `<div class="answer">${escapeHtml(I18N.noAnswer)}</div>`;
+      // Convert markdown code blocks to <pre><code> for Prism
+      let html = escapeHtml(text);
+      html = html.replace(/```(\w*)\n([\s\S]*?)```/g, function(match, lang, code) {
+        const cls = lang ? `language-${lang}` : "language-plain";
+        return `<pre class="${cls}"><code class="${cls}">${code}</code></pre>`;
+      });
+      // Inline code
+      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+      const wrapper = document.createElement("div");
+      wrapper.className = "answer";
+      wrapper.innerHTML = html;
+      // Highlight code blocks
+      wrapper.querySelectorAll('pre[class*="language-"]').forEach(function(block) {
+        if (typeof Prism !== 'undefined') Prism.highlightElement(block.querySelector('code'));
+      });
+      return wrapper.outerHTML;
+    }
+
+    function badge(label) {
+      return `<span class="badge">${escapeHtml(label)}</span>`;
+    }
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, {
+        headers: { "Content-Type": "application/json" },
+        ...options,
+      });
+      const text = await response.text();
+      const data = text ? JSON.parse(text) : null;
+      if (!response.ok) {
+        const detail = data && (data.detail || data.error) ? data.detail || data.error : `HTTP ${response.status}`;
+        throw new Error(detail);
+      }
+      return data;
+    }
+
+    function showError(message) {
+      el.errorBox.style.display = "block";
+      el.errorBox.textContent = message;
+    }
+
+    function clearError() {
+      el.errorBox.style.display = "none";
+      el.errorBox.textContent = "";
+    }
+
+    function renderRoleHint() {
+      const role = state.roles.find((item) => item.key === el.roleSelect.value);
+      el.roleHint.textContent = role ? `${I18N.roleHintTpl}${role.categories.join(" / ")}` : I18N.roleHintDefault;
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      const practice = mode === "practice";
+      el.modePractice.classList.toggle("active", practice);
+      el.modeInterview.classList.toggle("active", !practice);
+      el.practiceCountWrap.style.display = practice ? "block" : "none";
+      el.keywordWrap.style.display = practice ? "block" : "none";
+      el.loadPracticeBtn.style.display = practice ? "block" : "none";
+      el.randomPracticeBtn.style.display = practice ? "block" : "none";
+      el.interviewCountWrap.style.display = practice ? "none" : "block";
+      el.startInterviewBtn.style.display = practice ? "none" : "block";
+      el.resetInterviewBtn.style.display = practice ? "none" : "block";
+      el.contentTitle.textContent = practice ? I18N.pillPractice : I18N.pillInterview;
+      el.contentDesc.textContent = practice
+        ? "选择左侧的筛选条件，点击加载按钮开始练习"
+        : "请认真作答，答完所有题后将由 DeepSeek AI 进行评分";
+      el.contentPill.textContent = practice ? I18N.pillPractice : I18N.pillInterview;
+      if (practice && !state.practiceQuestions.length) {
+        renderEmpty(I18N.emptyTitle, I18N.emptyDesc);
+      }
+      if (!practice && !state.interviewQuestions.length) {
+        renderEmpty(I18N.interviewEmptyTitle, I18N.interviewEmptyDesc);
+      }
+    }
+
+    function renderEmpty(title, desc) {
+      el.contentArea.innerHTML = `<div class="empty-state"><strong>${escapeHtml(title)}</strong>${escapeHtml(desc)}</div>`;
+    }
+
+    function renderPractice(questions, meta) {
+      state.practiceQuestions = questions;
+      el.contentPill.textContent = `共 ${meta.count} 题 / 匹配 ${meta.total_candidates} 题`;
+      if (!questions.length) {
+        renderEmpty(I18N.qNone, I18N.noMatch);
+        return;
+      }
+      el.contentArea.innerHTML = `<div class="question-grid">${questions.map((item, index) => `
+        <article class="question-card">
+          <div class="pill">${I18N.qNum} ${index + 1} 题</div>
+          <h3 title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
+          <div class="question-meta">
+            ${badge(item.category || "未分类")}
+            ${badge(item.difficulty || "未标注")}
+            ${item.section ? badge(item.section) : ""}
+          </div>
+          ${renderAnswer(item.answer)}
+        </article>
+      `).join("")}</div>`;
+    }
+
+    function renderInterview() {
+      const question = state.interviewQuestions[state.currentInterviewIndex];
+      if (!question) {
+        renderEmpty(I18N.qNone, I18N.noMatch);
+        return;
+      }
+
+      const answered = state.transcript.find((item) => item.question_id === question.id);
+      el.contentPill.textContent = `第 ${state.currentInterviewIndex + 1} ${I18N.of} ${state.interviewQuestions.length} 题`;
+      el.contentArea.innerHTML = `
+        <div class="split">
+          <section class="interview-card">
+            <div class="meta-row">
+              ${badge(question.category || "未分类")}
+              ${badge(question.difficulty || "未标注")}
+              ${question.section ? badge(question.section) : ""}
+            </div>
+            <p class="question-text">${escapeHtml(question.title)}</p>
+            <div class="status">${I18N.interviewHint}</div>
+          </section>
+          <section class="interview-card">
+            <h3>参考答案</h3>
+            <textarea id="answerInput" placeholder="${I18N.answerPlaceholder}">${escapeHtml(answered ? answered.answer : "")}</textarea>
+            <button class="primary" id="saveAnswerBtn">${I18N.btnSave}</button>
+            <button class="ghost" id="nextQuestionBtn">${state.currentInterviewIndex === state.interviewQuestions.length - 1 ? I18N.btnSubmit : I18N.btnNext}</button>
+            <div class="status">${I18N.answered} ${state.transcript.length} ${I18N.of} ${state.interviewQuestions.length} 题</div>
+          </section>
+        </div>
+        <section class="interview-card" style="margin-top:18px;">
+          <h3>面试须知</h3>
+          <ol>
+            <li>请认真思考每道题后再作答，不要查看参考答案</li>
+            <li>你的回答将被发送给 DeepSeek AI 进行评分</li>
+            <li>尽量用专业术语和具体例子来回答</li>
+          </ol>
+        </section>
+      `;
+
+      document.getElementById("saveAnswerBtn").addEventListener("click", saveCurrentAnswer);
+      document.getElementById("nextQuestionBtn").addEventListener("click", advanceInterview);
+    }
+
+    function saveCurrentAnswer() {
+      const question = state.interviewQuestions[state.currentInterviewIndex];
+      const answer = document.getElementById("answerInput").value.trim();
+      if (!answer) {
+        showError(I18N.saveEmptyErr);
+        return false;
+      }
+      clearError();
+      const existing = state.transcript.find((item) => item.question_id === question.id);
+      if (existing) {
+        existing.answer = answer;
+      } else {
+        state.transcript.push({ question_id: question.id, answer });
+      }
+      return true;
+    }
+
+    async function advanceInterview() {
+      if (!saveCurrentAnswer()) return;
+      if (state.currentInterviewIndex === state.interviewQuestions.length - 1) {
+        await finishInterview();
+        return;
+      }
+      state.currentInterviewIndex += 1;
+      renderInterview();
+    }
+
+    function renderReport(report) {
+      const result = report.result || {};
+      const score = Number.isFinite(result.overall_score) ? result.overall_score : "--";
+      el.contentPill.textContent = `${report.role_label} ${I18N.reportSuffix}`;
+      el.contentArea.innerHTML = `
+        <section class="report-card">
+          <div class="report-score"><strong>${escapeHtml(score)}</strong><span>${I18N.scoreSuffix}</span></div>
+          <div class="report-row">
+            ${badge(report.role_label || "未知")}
+            ${badge(result.hiring_recommendation || "暂无建议")}
+          </div>
+          <p class="answer">${escapeHtml(result.summary || "暂无")}</p>
+        </section>
+        <div class="split" style="margin-top:18px;">
+          <section class="report-card">
+            <div class="list-block">
+              <h4>优势</h4>
+              <ul>${(result.strengths || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("") || `<li>暂无</li>`}</ul>
+            </div>
+          </section>
+          <section class="report-card">
+            <div class="list-block">
+              <h4>待改进</h4>
+              <ul>${(result.weaknesses || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("") || `<li>暂无</li>`}</ul>
+            </div>
+          </section>
+        </div>
+        <section class="report-card" style="margin-top:18px;">
+          <h3>逐题评分</h3>
+          <div class="per-question">
+            ${(result.per_question || []).map((item) => `
+              <div class="per-question-item">
+                <div class="report-row">
+                  ${badge(`${I18N.scorePrefix} ${item.score ?? "--"}`)}
+                </div>
+                <h4>${escapeHtml(item.question || "未知")}</h4>
+                <p><strong>点评：</strong>${escapeHtml(item.feedback || "暂无")}</p>
+                <p><strong>追问：</strong>${escapeHtml(item.follow_up || "暂无")}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    async function loadPractice(random = false) {
+      clearError();
+      el.loadPracticeBtn.disabled = true;
+      el.contentPill.textContent = I18N.loadingPractice;
+      try {
+        const payload = {
+          role: el.roleSelect.value,
+          category: random ? null : (el.categorySelect.value || null),
+          difficulty: random ? null : (el.difficultySelect.value || null),
+          count: Number(random ? 5 : el.practiceCount.value),
+          keyword: random ? null : (el.keywordInput.value.trim() || null),
+        };
+        const data = await request("/api/practice", { method: "POST", body: JSON.stringify(payload) });
+        renderPractice(data.questions, data);
+      } finally {
+        el.loadPracticeBtn.disabled = false;
+      }
+    }
+
+    async function startInterview() {
+      clearError();
+      el.startInterviewBtn.disabled = true;
+      el.contentPill.textContent = I18N.interviewStarting;
+      try {
+        const payload = {
+          role: el.roleSelect.value,
+          question_count: Number(el.interviewCount.value),
+          difficulty: el.difficultySelect.value || null,
+          focus_categories: el.categorySelect.value ? [el.categorySelect.value] : [],
+        };
+        const data = await request("/api/interview/start", { method: "POST", body: JSON.stringify(payload) });
+        state.interviewQuestions = data.questions || [];
+        state.transcript = [];
+        state.currentInterviewIndex = 0;
+        renderInterview();
+      } finally {
+        el.startInterviewBtn.disabled = false;
+      }
+    }
+
+    async function finishInterview() {
+      clearError();
+      el.contentPill.textContent = I18N.aiLoading;
+      el.contentArea.innerHTML = `<div class="empty-state"><strong>${I18N.aiLoading}</strong>${I18N.aiLoadingDesc}</div>`;
+      const payload = { role: el.roleSelect.value, transcript: state.transcript };
+      const data = await request("/api/interview/finish", { method: "POST", body: JSON.stringify(payload) });
+      renderReport(data);
+    }
+
+    function resetInterview() {
+      state.interviewQuestions = [];
+      state.transcript = [];
+      state.currentInterviewIndex = 0;
+      renderEmpty(I18N.resetTitle, I18N.resetDesc);
+      el.contentPill.textContent = I18N.pillInterview;
+    }
+
+    async function bootstrap() {
+      try {
+        const stats = await request("/api/stats");
+        state.stats = stats;
+        state.roles = stats.roles || [];
+        el.totalQuestions.textContent = stats.meta?.total || "--";
+        el.totalCategories.textContent = (stats.categories || []).length || "--";
+        el.totalRoles.textContent = state.roles.length || "--";
+        el.modelName.textContent = "DeepSeek";
+        el.apiStatus.textContent = I18N.apiOk;
+        el.apiStatus.style.background = "rgba(15, 118, 110, 0.1)";
+        el.apiStatus.style.color = "#0f766e";
+
+        el.roleSelect.innerHTML = state.roles.map((role) => `<option value="${escapeHtml(role.key)}">${escapeHtml(role.label)}</option>`).join("");
+        el.categorySelect.innerHTML = [`<option value="">全部分类</option>`].concat(
+          (stats.categories || []).map((item) => `<option value="${escapeHtml(item.name)}">${escapeHtml(item.name)} (${item.count})</option>`)
+        ).join("");
+        el.difficultySelect.innerHTML = [`<option value="">全部难度</option>`].concat(
+          (stats.difficulties || []).map((item) => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`)
+        ).join("");
+        renderRoleHint();
+      } catch (error) {
+        el.apiStatus.textContent = I18N.apiErr;
+        el.apiStatus.style.background = "rgba(185, 28, 28, 0.1)";
+        el.apiStatus.style.color = "#b91c1c";
+        showError(error.message);
+      }
+    }
+
+    el.modePractice.addEventListener("click", () => setMode("practice"));
+    el.modeInterview.addEventListener("click", () => setMode("interview"));
+    el.roleSelect.addEventListener("change", renderRoleHint);
+    el.loadPracticeBtn.addEventListener("click", () => loadPractice(false).catch((error) => showError(error.message)));
+    el.randomPracticeBtn.addEventListener("click", () => loadPractice(true).catch((error) => showError(error.message)));
+    el.startInterviewBtn.addEventListener("click", () => startInterview().catch((error) => showError(error.message)));
+    el.resetInterviewBtn.addEventListener("click", resetInterview);
+
+    bootstrap();
+  </script>
 </body>
 </html>
